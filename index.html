@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DATE_PROTOCOL.exe ❤️</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at top,#25152f 0%,#09070d 45%,#030305 100%);
+    color:#fff;
+    font-family:"Courier New",Courier,monospace;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+        linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);
+    background-size:35px 35px;
+    pointer-events:none;
+}
+
+.container{
+    width:100%;
+    max-width:560px;
+    position:relative;
+    z-index:2;
+}
+
+.card{
+    background:rgba(8,7,13,.90);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:18px;
+    padding:28px;
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.7),
+        0 0 50px rgba(255,55,150,.06);
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:11px;
+    color:#777;
+    margin-bottom:28px;
+}
+
+.status{
+    color:#54ff9a;
+}
+
+.status::before{
+    content:"●";
+    margin-right:6px;
+}
+
+.terminal-title,
+.config-title{
+    color:#ff4d9d;
+    font-size:13px;
+    margin-bottom:8px;
+}
+
+h1{
+    font-size:clamp(28px,8vw,45px);
+    letter-spacing:2px;
+    margin-bottom:15px;
+    color:#fff;
+}
+
+.subtitle,
+.config-subtitle{
+    color:#8f8994;
+    font-size:13px;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+.line{
+    height:1px;
+    background:rgba(255,255,255,.08);
+    margin:20px 0;
+}
+
+.heart,
+.success-heart{
+    text-align:center;
+    font-size:60px;
+    margin:15px 0 25px;
+    animation:heartbeat 1.5s infinite;
+    filter:drop-shadow(0 0 18px rgba(255,0,110,.55));
+}
+
+@keyframes heartbeat{
+    0%,100%{transform:scale(1);}
+    15%{transform:scale(1.15);}
+    30%{transform:scale(1);}
+    45%{transform:scale(1.08);}
+    60%{transform:scale(1);}
+}
+
+label{
+    display:block;
+    font-size:11px;
+    color:#8f8994;
+    margin-bottom:8px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+input{
+    width:100%;
+    background:#0d0b12;
+    border:1px solid #27232d;
+    color:white;
+    padding:14px;
+    border-radius:8px;
+    outline:none;
+    font-family:"Courier New",monospace;
+    font-size:14px;
+    transition:.25s;
+}
+
+input:focus{
+    border-color:#ff3f91;
+    box-shadow:0 0 15px rgba(255,0,110,.12);
+}
+
+input[type="date"],
+input[type="time"]{
+    color-scheme:dark;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+.buttons{
+    position:relative;
+    min-height:65px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    margin-top:20px;
+}
+
+button{
+    border:none;
+    font-family:"Courier New",monospace;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.25s;
+    border-radius:8px;
+    padding:14px 20px;
+}
+
+.accept{
+    background:linear-gradient(135deg,#ff277e,#ff005c);
+    color:#fff;
+    box-shadow:0 8px 25px rgba(255,0,100,.2);
+}
+
+.accept:hover{
+    transform:translateY(-2px);
+    box-shadow:0 12px 30px rgba(255,0,100,.4);
+}
+
+.no{
+    background:#121016;
+    border:1px solid #2a2630;
+    color:#777;
+}
+
+#datePage,
+#successPage{
+    display:none;
+}
+
+.config-title{
+    margin-top:5px;
+}
+
+.config-subtitle{
+    color:#777;
+}
+
+.place-title{
+    font-size:11px;
+    color:#8f8994;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    margin-bottom:10px;
+}
+
+.places{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.place{
+    background:#0d0b12;
+    border:1px solid #27232d;
+    border-radius:9px;
+    padding:14px 10px;
+    text-align:center;
+    cursor:pointer;
+    color:#aaa;
+    font-size:12px;
+    transition:.25s;
+}
+
+.place:hover{
+    border-color:#ff3f91;
+    color:white;
+    transform:translateY(-2px);
+}
+
+.place.selected{
+    border-color:#ff3f91;
+    background:rgba(255,0,100,.1);
+    color:#fff;
+    box-shadow:0 0 15px rgba(255,0,100,.1);
+}
+
+.place-icon{
+    display:block;
+    font-size:22px;
+    margin-bottom:6px;
+}
+
+#otherPlace{
+    display:none;
+    margin-top:10px;
+}
+
+.confirm{
+    width:100%;
+    margin-top:10px;
+    background:linear-gradient(135deg,#ff277e,#ff005c);
+    color:white;
+    padding:16px;
+}
+
+.confirm:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 30px rgba(255,0,100,.3);
+}
+
+.loading{
+    display:none;
+    text-align:center;
+    color:#ff5ca5;
+    font-size:12px;
+    margin-top:15px;
+}
+
+#successPage{
+    text-align:center;
+}
+
+.success-heart{
+    margin-top:10px;
+    margin-bottom:20px;
+}
+
+.success-title{
+    font-size:28px;
+    color:#fff;
+    margin-bottom:15px;
+}
+
+.success-text{
+    color:#8f8994;
+    font-size:13px;
+    line-height:1.9;
+}
+
+.summary{
+    margin-top:25px;
+    padding:18px;
+    background:#0d0b12;
+    border:1px solid #27232d;
+    border-radius:10px;
+    text-align:left;
+    font-size:12px;
+    line-height:2;
+    color:#aaa;
+}
+
+.summary span{
+    color:#ff5ca5;
+}
+
+.footer{
+    text-align:center;
+    color:#444;
+    font-size:10px;
+    margin-top:25px;
+}
+
+@media(max-width:480px){
+
+    .card{
+        padding:22px 18px;
+    }
+
+    .buttons{
+        flex-direction:column;
+    }
+
+    .buttons button{
+        width:100%;
+    }
+
+    .places{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+
+<!-- =====================================================
+     PAGE 1
+===================================================== -->
+
+<div id="mainPage">
+
+    <div class="topbar">
+
+        <span>DATE_PROTOCOL.exe</span>
+
+        <span class="status">ONLINE</span>
+
+    </div>
+
+
+    <div class="terminal-title">
+        &gt; INITIALIZING...
+    </div>
+
+
+    <h1>
+        CRUSH_DETECTED
+    </h1>
+
+
+    <div class="heart">
+        ❤️
+    </div>
+
+
+    <p class="subtitle">
+
+        A special invitation has been detected.
+
+        <br><br>
+
+        System analysis indicates
+        an unusually high level of compatibility.
+
+        <br><br>
+
+        One question remains...
+
+    </p>
+
+
+    <div class="line"></div>
+
+
+    <div class="form-group">
+
+        <label for="name">
+            Identify yourself
+        </label>
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter your name..."
+            autocomplete="off"
+        >
+
+    </div>
+
+
+    <div class="buttons">
+
+        <button
+            class="accept"
+            id="acceptButton"
+            type="button"
+        >
+            ACCEPT ❤️
+        </button>
+
+
+        <button
+            class="no"
+            id="noButton"
+            type="button"
+        >
+            NO 😏
+        </button>
+
+    </div>
+
+
+    <div
+        class="loading"
+        id="loading"
+    >
+        Opening date protocol... ❤️
+    </div>
+
+
+    <div class="footer">
+        SYSTEM v2.0 • MADE WITH ❤️
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     PAGE 2 — DATE CONFIGURATION
+===================================================== -->
+
+<div id="datePage">
+
+    <div class="topbar">
+
+        <span>DATE_PROTOCOL.exe</span>
+
+        <span class="status">
+            ACCEPTED
+        </span>
+
+    </div>
+
+
+    <div class="config-title">
+        &gt; DATE_CONFIGURATION
+    </div>
+
+
+    <h1>
+        Let's make it real.
+    </h1>
+
+
+    <p class="config-subtitle">
+
+        Connection accepted.
+
+        <br>
+
+        Now choose when and how
+        you want our date to happen. ❤️
+
+    </p>
+
+
+    <!-- DATE -->
+
+    <div class="form-group">
+
+        <label for="date">
+            📅 Choose a date
+        </label>
+
+        <input
+            type="date"
+            id="date"
+        >
+
+    </div>
+
+
+    <!-- TIME -->
+
+    <div class="form-group">
+
+        <label for="time">
+            ⏰ Choose a time
+        </label>
+
+        <input
+            type="time"
+            id="time"
+        >
+
+    </div>
+
+
+    <!-- PLACE -->
+
+    <div class="place-title">
+        ✨ Choose the vibe
+    </div>
+
+
+    <div class="places">
+
+
+        <div
+            class="place"
+            data-place="Coffee"
+        >
+
+            <span class="place-icon">
+                ☕
+            </span>
+
+            Coffee
+
+        </div>
+
+
+        <div
+            class="place"
+            data-place="Dinner"
+        >
+
+            <span class="place-icon">
+                🍽️
+            </span>
+
+            Dinner
+
+        </div>
+
+
+        <div
+            class="place"
+            data-place="Walk"
+        >
+
+            <span class="place-icon">
+                🚶
+            </span>
+
+            Walk
+
+        </div>
+
+
+        <div
+            class="place"
+            data-place="Beach"
+        >
+
+            <span class="place-icon">
+                🏖️
+            </span>
+
+            Beach
+
+        </div>
+
+
+        <div
+            class="place"
+            data-place="Surprise"
+        >
+
+            <span class="place-icon">
+                🎁
+            </span>
+
+            Surprise
+
+        </div>
+
+
+        <div
+            class="place"
+            data-place="Other"
+        >
+
+            <span class="place-icon">
+                ✨
+            </span>
+
+            Other
+
+        </div>
+
+    </div>
+
+
+    <input
+        type="text"
+        id="otherPlace"
+        placeholder="Tell me where you'd like to go..."
+    >
+
+
+    <button
+        class="confirm"
+        id="confirmButton"
+        type="button"
+    >
+        CONFIRM OUR DATE ❤️
+    </button>
+
+
+    <div
+        class="loading"
+        id="confirmLoading"
+    >
+        Transmitting date configuration... 💌
+    </div>
+
+
+    <div class="footer">
+        DATE_PROTOCOL.exe • CONFIGURATION READY
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     PAGE 3 — SUCCESS
+===================================================== -->
+
+<div id="successPage">
+
+    <div class="success-heart">
+        ❤️
+    </div>
+
+
+    <div class="success-title">
+        DATE CONFIRMED
+    </div>
+
+
+    <p class="success-text">
+
+        Excellent choice.
+
+        <br><br>
+
+        Your date configuration
+        has been successfully transmitted.
+
+        <br><br>
+
+        STATUS:
+        <strong>CONFIRMED ✓</strong>
+
+    </p>
+
+
+    <div class="summary">
+
+        👤 NAME:
+        <span id="summaryName"></span>
+
+        <br>
+
+        📅 DATE:
+        <span id="summaryDate"></span>
+
+        <br>
+
+        ⏰ TIME:
+        <span id="summaryTime"></span>
+
+        <br>
+
+        📍 VIBE:
+        <span id="summaryPlace"></span>
+
+    </div>
+
+
+    <p
+        class="success-text"
+        style="margin-top:25px;"
+    >
+
+        It's officially a date. 😉
+
+        <br><br>
+
+        See you soon. ❤️
+
+    </p>
+
+
+    <div class="footer">
+        CONNECTION ESTABLISHED • ❤️
+    </div>
+
+</div>
+
+</div>
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   EMAILJS CONFIGURATION
+===================================================== */
+
+const PUBLIC_KEY =
+    "sbUkpk8CM_HHqkW1Y";
+
+const SERVICE_ID =
+    "Yecine";
+
+const TEMPLATE_ID =
+    "template_x6vhxbm";
+
+
+emailjs.init({
+    publicKey: PUBLIC_KEY
+});
+
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const mainPage =
+    document.getElementById("mainPage");
+
+const datePage =
+    document.getElementById("datePage");
+
+const successPage =
+    document.getElementById("successPage");
+
+const nameInput =
+    document.getElementById("name");
+
+const dateInput =
+    document.getElementById("date");
+
+const timeInput =
+    document.getElementById("time");
+
+const acceptButton =
+    document.getElementById("acceptButton");
+
+const noButton =
+    document.getElementById("noButton");
+
+const confirmButton =
+    document.getElementById("confirmButton");
+
+const otherPlace =
+    document.getElementById("otherPlace");
+
+const loading =
+    document.getElementById("loading");
+
+const confirmLoading =
+    document.getElementById("confirmLoading");
+
+
+let selectedPlace = "";
+
+
+
+/* =====================================================
+   DATE — MINIMUM TODAY
+===================================================== */
+
+const now =
+    new Date();
+
+const localYear =
+    now.getFullYear();
+
+const localMonth =
+    String(now.getMonth() + 1)
+        .padStart(2,"0");
+
+const localDay =
+    String(now.getDate())
+        .padStart(2,"0");
+
+const today =
+    `${localYear}-${localMonth}-${localDay}`;
+
+dateInput.min = today;
+
+
+
+/* =====================================================
+   ACCEPT
+===================================================== */
+
+acceptButton.addEventListener(
+    "click",
+    function(){
+
+        const name =
+            nameInput.value.trim();
+
+
+        if(!name){
+
+            alert(
+                "First, tell me your name ❤️"
+            );
+
+            nameInput.focus();
+
+            return;
+        }
+
+
+        loading.style.display =
+            "block";
+
+        acceptButton.disabled =
+            true;
+
+
+        setTimeout(function(){
+
+            mainPage.style.display =
+                "none";
+
+            datePage.style.display =
+                "block";
+
+            loading.style.display =
+                "none";
+
+            acceptButton.disabled =
+                false;
+
+            window.scrollTo({
+                top:0,
+                behavior:"smooth"
+            });
+
+        },700);
+
+    }
+);
+
+
+
+/* =====================================================
+   ESCAPING NO BUTTON
+===================================================== */
+
+let noAttempts = 0;
+
+
+noButton.addEventListener(
+    "mouseenter",
+    function(){
+
+        moveNoButton();
+
+    }
+);
+
+
+noButton.addEventListener(
+    "click",
+    function(){
+
+        moveNoButton();
+
+    }
+);
+
+
+function moveNoButton(){
+
+    noAttempts++;
+
+
+    const messages = [
+
+        "NO 😏",
+
+        "ARE YOU SURE? 😂",
+
+        "THINK AGAIN ❤️",
+
+        "REALLY? 😭",
+
+        "NICE TRY 😏",
+
+        "NOPE 😂",
+
+        "JUST SAY YES ❤️"
+
+    ];
+
+
+    noButton.innerText =
+        messages[
+            Math.min(
+                noAttempts,
+                messages.length - 1
+            )
+        ];
+
+
+    const x =
+        (Math.random() * 180) - 90;
+
+    const y =
+        (Math.random() * 100) - 50;
+
+
+    noButton.style.transform =
+        `translate(${x}px,${y}px)`;
+
+}
+
+
+
+/* =====================================================
+   PLACE SELECTION
+===================================================== */
+
+const places =
+    document.querySelectorAll(".place");
+
+
+places.forEach(function(place){
+
+    place.addEventListener(
+        "click",
+        function(){
+
+            places.forEach(function(item){
+
+                item.classList.remove(
+                    "selected"
+                );
+
+            });
+
+
+            this.classList.add(
+                "selected"
+            );
+
+
+            selectedPlace =
+                this.dataset.place;
+
+
+            if(selectedPlace === "Other"){
+
+                otherPlace.style.display =
+                    "block";
+
+                otherPlace.focus();
+
+            }
+            else{
+
+                otherPlace.style.display =
+                    "none";
+
+                otherPlace.value =
+                    "";
+
+            }
+
+        }
+    );
+
+});
+
+
+
+/* =====================================================
+   CONFIRM DATE
+===================================================== */
+
+confirmButton.addEventListener(
+    "click",
+    function(){
+
+        const name =
+            nameInput.value.trim();
+
+        const selectedDate =
+            dateInput.value;
+
+        const selectedTime =
+            timeInput.value;
+
+
+        /* DATE */
+
+        if(!selectedDate){
+
+            alert(
+                "Please choose a date 📅"
+            );
+
+            dateInput.focus();
+
+            return;
+
+        }
+
+
+        /* TIME */
+
+        if(!selectedTime){
+
+            alert(
+                "Please choose a time ⏰"
+            );
+
+            timeInput.focus();
+
+            return;
+
+        }
+
+
+        /* PLACE */
+
+        if(!selectedPlace){
+
+            alert(
+                "Please choose the vibe ✨"
+            );
+
+            return;
+
+        }
+
+
+        /* OTHER */
+
+        let finalPlace =
+            selectedPlace;
+
+
+        if(selectedPlace === "Other"){
+
+            const customPlace =
+                otherPlace.value.trim();
+
+
+            if(!customPlace){
+
+                alert(
+                    "Tell me where you'd like to go ✨"
+                );
+
+                otherPlace.focus();
+
+                return;
+
+            }
+
+
+            finalPlace =
+                "Other — " +
+                customPlace;
+
+        }
+
+
+
+        /* =================================================
+           DISPLAY LOADING
+        ================================================= */
+
+        confirmLoading.style.display =
+            "block";
+
+        confirmButton.disabled =
+            true;
+
+
+
+        /* =================================================
+           EMAILJS DATA
+        ================================================= */
+
+        const templateParams = {
+
+            name:
+                name,
+
+            response:
+                "ACCEPT ❤️",
+
+            date_request:
+                formatDate(selectedDate),
+
+            time:
+                selectedTime,
+
+            place:
+                finalPlace,
+
+            message:
+                "It's officially a date! ❤️"
+
+        };
+
+
+
+        /* =================================================
+           SEND EMAIL TO YASSINE
+        ================================================= */
+
+        emailjs.send(
+            SERVICE_ID,
+            TEMPLATE_ID,
+            templateParams
+        )
+
+        .then(function(response){
+
+            console.log(
+                "SUCCESS:",
+                response.status,
+                response.text
+            );
+
+
+            /* =============================================
+               SUCCESS SUMMARY
+            ============================================= */
+
+            document.getElementById(
+                "summaryName"
+            ).innerText =
+                name;
+
+
+            document.getElementById(
+                "summaryDate"
+            ).innerText =
+                formatDate(selectedDate);
+
+
+            document.getElementById(
+                "summaryTime"
+            ).innerText =
+                selectedTime;
+
+
+            document.getElementById(
+                "summaryPlace"
+            ).innerText =
+                finalPlace;
+
+
+            datePage.style.display =
+                "none";
+
+
+            successPage.style.display =
+                "block";
+
+
+            window.scrollTo({
+                top:0,
+                behavior:"smooth"
+            });
+
+        })
+
+        .catch(function(error){
+
+            console.error(
+                "EMAILJS ERROR:",
+                error
+            );
+
+
+            alert(
+                "Something went wrong 😅\n\n" +
+                "Please try again."
+            );
+
+
+            confirmButton.disabled =
+                false;
+
+            confirmLoading.style.display =
+                "none";
+
+        });
+
+    }
+);
+
+
+
+/* =====================================================
+   DATE FORMAT
+===================================================== */
+
+function formatDate(dateString){
+
+    const date =
+        new Date(
+            dateString + "T00:00:00"
+        );
+
+
+    return date.toLocaleDateString(
+        "en-US",
+        {
+            weekday:"long",
+            year:"numeric",
+            month:"long",
+            day:"numeric"
+        }
+    );
+
+}
+
+</script>
+
+</body>
+</html>
